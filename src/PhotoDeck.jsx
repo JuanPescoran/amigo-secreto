@@ -23,7 +23,7 @@ export default function PhotoDeck({photos,alt,reduce,dark}){
       {photos.map((src,i)=>{
         const slot=(i-idx+n)%n, p=pos(Math.min(slot,3)), leaving=i===prev&&n>1&&!reduce
         return (
-        <motion.div key={src} className="deck-card" aria-hidden={slot!==0}
+        <motion.div key={src.s} className="deck-card" aria-hidden={slot!==0}
           style={{zIndex:leaving?n+2:n-slot, pointerEvents:slot===0?'auto':'none'}}
           initial={false}
           animate={leaving
@@ -33,7 +33,7 @@ export default function PhotoDeck({photos,alt,reduce,dark}){
           drag={slot===0&&n>1?'x':false} dragSnapToOrigin dragElastic={.4}
           onDragEnd={(e,info)=>{ if(Math.abs(info.offset.x)>50) go(info.offset.x<0?1:-1) }}
           onTap={()=>go(1)} whileHover={slot===0&&n>1?{rotate:-1.5,scale:1.02}:undefined}>
-          <img src={img(src)} alt={slot===0?`Foto ${i+1} de ${n}, ${alt}`:''} draggable="false" loading={i===0?'eager':'lazy'}/>
+          <img src={img(src.s)} style={{objectPosition:src.p}} alt={slot===0?`Foto ${i+1} de ${n}, ${alt}`:''} draggable="false" loading={i===0?'eager':'lazy'}/>
         </motion.div>)})}
     </div>
     {n>1&&<div className="deck-ui">
@@ -53,5 +53,5 @@ export function CardImg({f}){
     el.addEventListener('mouseenter',on); el.addEventListener('mouseleave',off); el.addEventListener('focus',on); el.addEventListener('blur',off)
     return()=>{clearInterval(t);el.removeEventListener('mouseenter',on);el.removeEventListener('mouseleave',off);el.removeEventListener('focus',on);el.removeEventListener('blur',off)}
   },[n])
-  return <span ref={ref} className="cimg">{f.photos.map((s,k)=><img key={s} src={img(s)} alt="" loading="lazy" className={k===i?'on':''}/>)}</span>
+  return <span ref={ref} className="cimg">{f.photos.map((s,k)=><img key={s.s} src={img(s.s)} style={{objectPosition:s.p}} alt="" loading="lazy" className={k===i?'on':''}/>)}</span>
 }

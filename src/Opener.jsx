@@ -104,7 +104,7 @@ export default function Opener({giver,target,reduce,onClose,onSeen}){
           <motion.div className="strip" style={{x}}>
             {items.map((it,i)=>(
               <div key={i} className="chip-card" style={{'--rc':it.c,width:w}}>
-                <div className="cc-img"><img src={img(it.p)} alt="" draggable="false"/></div>
+                <div className="cc-img"><img src={img(it.p.s)} style={{objectPosition:it.p.p}} alt="" draggable="false"/></div>
                 <div className="cc-name">{first(it.f)}</div>
               </div>))}
           </motion.div>
