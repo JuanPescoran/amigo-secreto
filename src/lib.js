@@ -1,5 +1,5 @@
 import data from './data.json'
-export const {draft:DRAFT, rules:RULES, friends:FRIENDS, blobs:BLOBS} = data
+export const {rules:RULES, friends:FRIENDS, blobs:BLOBS} = data
 export const img = p => import.meta.env.BASE_URL + p
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0))
 export async function lookup(tok){

@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,useCallback} from 'react'
 import {motion,AnimatePresence,useMotionValue,useSpring,useTransform} from 'framer-motion'
-import {DRAFT,RULES,FRIENDS,lookup,img,first,store} from './lib.js'
+import {RULES,FRIENDS,lookup,img,first,store} from './lib.js'
 import {sfx,setMuted,unlock} from './sound.js'
 import {Crate,Star} from './Art.jsx'
 import Floaties from './Floaties.jsx'
@@ -8,7 +8,6 @@ import Opener from './Opener.jsx'
 import PhotoDeck,{CardImg} from './PhotoDeck.jsx'
 
 const reduce=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches
-const DEMO='vista-previa'
 
 function Chips({title,list,empty}){
   return <div className="cg"><h4>{title}</h4>
@@ -75,7 +74,6 @@ export default function App(){
     ;(async()=>{
       try{
         if(!tok){ if(alive) setStatus('nolink'); return }
-        if(tok===DEMO){ const t=FRIENDS[Math.floor(Math.random()*FRIENDS.length)]; if(alive){setMe({demo:true,giver:{name:'Invitado'},target:t});setStatus('ready')} return }
         if(!(window.crypto&&crypto.subtle)){ if(alive) setStatus('unsupported'); return }
         const r=await lookup(tok)
         if(!alive) return
@@ -88,9 +86,9 @@ export default function App(){
   useEffect(()=>{setMuted(mute)},[mute])
 
   const start=()=>{ unlock(); setOpen(true) }
-  const onSeen=useCallback(()=>{ setSeen(true); if(tok!==DEMO) store.set('seen:'+tok,'1') },[tok])
+  const onSeen=useCallback(()=>{ setSeen(true); store.set('seen:'+tok,'1') },[tok])
   const close=()=>{ setOpen(false); setTimeout(()=>fichaRef.current?.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),120) }
-  const myName=me&&!me.demo?first(me.giver):null
+  const myName=me?first(me.giver):null
 
   return (<>
     <Floaties/>
@@ -109,11 +107,10 @@ export default function App(){
 
         {status==='loading'&&<div className="skel" role="status" aria-label="Buscando tu sobre"><i/><i/></div>}
         {status==='ready'&&<div className="cta-row">
-          <button className="btn primary big" onClick={start}>{seen?'Abrir otra vez':myName?`Abrir caja, ${myName}`:'Abrir caja de prueba'}</button>
-          {me?.demo&&<span className="note">Vista previa: el amigo que sale es al azar, no es el tuyo.</span>}
+          <button className="btn primary big" onClick={start}>{seen?'Abrir otra vez':`Abrir caja, ${myName}`}</button>
         </div>}
-        {status==='nolink'&&<div className="msg"><p><b>Este link no trae tu código.</b> Pídele a Juan tu link personal.</p><a className="btn ghost" href={'#'+DEMO}>Ver cómo es (vista previa)</a></div>}
-        {status==='bad'&&<div className="msg err" role="alert"><p><b>Este código no abre ninguna caja.</b> Revisa que copiaste el link completo.</p><a className="btn ghost" href={'#'+DEMO}>Ver la vista previa</a></div>}
+        {status==='nolink'&&<div className="msg"><p><b>Este link no trae tu código.</b> Pídele a Juan tu link personal.</p></div>}
+        {status==='bad'&&<div className="msg err" role="alert"><p><b>Este código no abre ninguna caja.</b> Revisa que copiaste el link completo.</p></div>}
         {status==='unsupported'&&<div className="msg err" role="alert"><p><b>Tu navegador no puede abrir la caja.</b> Prueba con Chrome o Safari actualizado.</p></div>}
       </div>
       <div className="hero-art" aria-hidden="true">
@@ -131,7 +128,6 @@ export default function App(){
       <div className="rules-head">
         <h2 id="rt">Las reglas</h2>
         <p className="deliver"><b>Entrega:</b> salida al airsoft · fecha por definir</p>
-        {DRAFT&&<p className="draft">Borrador: los datos de cada pata son provisionales hasta que Juan los apruebe.</p>}
       </div>
       <ol>{RULES.map((r,i)=><motion.li key={i} initial={reduce?false:{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:'-40px'}} transition={{delay:(i%3)*.06}}>
         <span className="n">{i+1}</span><div><b>{r[0]}</b><span>{r[1]}</span></div></motion.li>)}</ol>
