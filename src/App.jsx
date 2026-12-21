@@ -23,6 +23,9 @@ function Ficha({f,id,onReplay,compact}){
       <p className="f-kicker"><Star size={14}/> {compact?'Ficha':<>Tu víctima <span aria-hidden="true">💀</span></>}</p>
       <h3 id={id}>{f.name}</h3>
       <p className="f-tag">{f.tagline}</p>
+      <p className="f-handle">En el chat: <b>{f.handle}</b></p>
+      <blockquote className="f-quote"><p>“{f.quote}”</p><footer>— {f.nick}, una vez</footer></blockquote>
+      <div className="cg lore"><h4>Expediente</h4><ul>{f.lore.map((x,i)=><li key={i}>{x}</li>)}</ul></div>
       <div className="f-groups">
         <Chips title="Hobbies" list={f.hobbies} empty="Pendiente"/>
         <Chips title="Qué le gusta" list={f.likes} empty="Pendiente"/>
