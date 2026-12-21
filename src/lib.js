@@ -14,7 +14,7 @@ export async function lookup(tok){
   }
   return null
 }
-export const first = f => f.name.split(' ')[0]
+export const first = f => f.nick
 export const store = {
   get(k){try{return localStorage.getItem(k)}catch(e){return null}},
   set(k,v){try{localStorage.setItem(k,v)}catch(e){}}

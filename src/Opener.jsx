@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti'
 import {FRIENDS,RARITY,img,first} from './lib.js'
 import {sfx} from './sound.js'
 import {Crate,Star} from './Art.jsx'
+import PhotoDeck from './PhotoDeck.jsx'
 
 const LEN=64, TARGET_IDX=52, GOLD='#ffd000'
 const rand=n=>Math.floor(Math.random()*n)
@@ -14,11 +15,11 @@ function buildStrip(giver,target){
   for(let i=0;i<LEN;i++){
     let f=pool[rand(pool.length)]
     while(i>0&&f===items[i-1].f&&pool.length>1) f=pool[rand(pool.length)]
-    items.push({f,c:RARITY[rand(RARITY.length)]})
+    items.push({f,c:RARITY[rand(RARITY.length)],p:f.photos[rand(f.photos.length)]})
   }
-  items[TARGET_IDX]={f:target,c:GOLD}
+  items[TARGET_IDX]={f:target,c:GOLD,p:target.photos[0]}
   // vecinos del objetivo distintos a él, para el casi-casi
-  for(const j of [TARGET_IDX-1,TARGET_IDX+1]) while(items[j].f===target) items[j]={f:pool[rand(pool.length)],c:RARITY[rand(RARITY.length)]}
+  for(const j of [TARGET_IDX-1,TARGET_IDX+1]) while(items[j].f===target) {const g=pool[rand(pool.length)];items[j]={f:g,c:RARITY[rand(RARITY.length)],p:g.photos[0]}}
   return items
 }
 
@@ -103,7 +104,7 @@ export default function Opener({giver,target,reduce,onClose,onSeen}){
           <motion.div className="strip" style={{x}}>
             {items.map((it,i)=>(
               <div key={i} className="chip-card" style={{'--rc':it.c,width:w}}>
-                <div className="cc-img"><img src={img(it.f.photo)} alt="" draggable="false"/></div>
+                <div className="cc-img"><img src={img(it.p)} alt="" draggable="false"/></div>
                 <div className="cc-name">{first(it.f)}</div>
               </div>))}
           </motion.div>
@@ -117,11 +118,9 @@ export default function Opener({giver,target,reduce,onClose,onSeen}){
       <motion.div key="reveal" className="op-reveal" initial={{opacity:0,scale:.9}} animate={{opacity:1,scale:1}} transition={{type:'spring',stiffness:140,damping:16}}>
         <div className="rays" aria-hidden="true"/>
         <p className="rare"><Star size={16}/> Objeto especial raro <Star size={16}/></p>
-        <motion.div className="reveal-photo" initial={{rotate:-6,y:30}} animate={{rotate:0,y:0}} transition={{type:'spring',stiffness:120,damping:12,delay:.1}}>
-          <img src={img(target.photo)} alt={`Foto de ${target.name}`}/>
-        </motion.div>
+        <motion.div className="reveal-deck" initial={{rotate:-6,y:30,opacity:0}} animate={{rotate:0,y:0,opacity:1}} transition={{type:'spring',stiffness:120,damping:12,delay:.1}}><PhotoDeck photos={target.photos} alt={target.name} reduce={reduce} dark/></motion.div>
         <h2 className="reveal-name">{first(target)}</h2>
-        <p className="reveal-full">{target.name}</p>
+        {target.name!==target.nick&&<p className="reveal-full">{target.name}</p>}
         <p className="reveal-tag">{target.tagline}</p>
         <div className="reveal-actions">
           <button ref={btn} className="btn primary" onClick={onClose}>Ver su ficha completa</button>

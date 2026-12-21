@@ -5,6 +5,7 @@ import {sfx,setMuted,unlock} from './sound.js'
 import {Crate,Star} from './Art.jsx'
 import Floaties from './Floaties.jsx'
 import Opener from './Opener.jsx'
+import PhotoDeck,{CardImg} from './PhotoDeck.jsx'
 
 const reduce=typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion:reduce)').matches
 const DEMO='vista-previa'
@@ -17,9 +18,9 @@ function Chips({title,list,empty}){
 function Ficha({f,id,onReplay,compact}){
   return (
   <article className={'ficha'+(compact?' compact':'')} style={{'--theme':f.color}} aria-labelledby={id}>
-    <div className="f-photo"><img src={img(f.photo)} alt={`Foto de ${f.name}`}/><span className="float">Float 0.0{(f.name.length*37%90)+10}</span></div>
+    <div className="f-photo"><PhotoDeck photos={f.photos} alt={f.name} reduce={reduce}/></div>
     <div className="f-body">
-      <p className="f-kicker"><Star size={14}/> {compact?'Ficha':'Tu objetivo'}</p>
+      <p className="f-kicker"><Star size={14}/> {compact?'Ficha':<>Tu víctima <span aria-hidden="true">💀</span></>}</p>
       <h3 id={id}>{f.name}</h3>
       <p className="f-tag">{f.tagline}</p>
       <div className="f-groups">
@@ -138,7 +139,7 @@ export default function App(){
       <p className="sub">Toca uno para ver su ficha.</p>
       <div className="grid">{FRIENDS.map((f,i)=>
         <Tilt key={f.name} className={'pcard c'+(i%4)} style={{'--c':f.color}} onClick={()=>{sfx.pop();setModal(f)}}>
-          <span className="p-img"><img src={img(f.photo)} alt="" loading="lazy"/></span>
+          <span className="p-img"><CardImg f={f}/></span>
           <span className="p-name">{first(f)}</span>
           <span className="p-tag">{f.tagline}</span>
         </Tilt>)}
