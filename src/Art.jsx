@@ -1,27 +1,39 @@
 export function Crate({className=''}){
+  const stripes=[];
+  for(let k=0;k<8;k++){const x0=62+k*25;stripes.push(<rect key={k} x={x0} y="100" width="25" height="170" fill={k%2?'#fbf3df':'#d81e24'}/>)}
+  const piece=(x,y,r,rot)=>(
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <path d="M-9 20 -9 52" stroke="#f4e9cf" strokeWidth="13" strokeLinecap="round"/>
+      <circle cx="-14" cy="56" r="8" fill="#f4e9cf" stroke="#140a0a" strokeWidth="4"/><circle cx="-3" cy="58" r="8" fill="#f4e9cf" stroke="#140a0a" strokeWidth="4"/>
+      <path d="M-9 20 -9 52" stroke="#140a0a" strokeWidth="0"/>
+      <ellipse cx="0" cy="0" rx={r} ry={r*.82} fill="#e0922f" stroke="#140a0a" strokeWidth="5"/>
+      <path d={`M${-r*.6} ${-r*.2}q${r*.3}-${r*.5} ${r*.8}-${r*.45}`} fill="none" stroke="#ffd98a" strokeWidth="5" strokeLinecap="round"/>
+      <circle cx={r*.35} cy={r*.2} r="3" fill="#b8651a"/><circle cx={-r*.1} cy={r*.35} r="2.5" fill="#b8651a"/><circle cx={r*.1} cy={-r*.05} r="2.5" fill="#b8651a"/>
+    </g>)
   return (
-  <svg className={className} viewBox="0 0 320 300" role="img" aria-label="Caja del Grupo KFC">
+  <svg className={className} viewBox="0 0 320 300" role="img" aria-label="Cubeta del Grupo KFC">
     <defs>
-      <linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d81e24"/><stop offset="1" stopColor="#8f0f14"/></linearGradient>
-      <linearGradient id="ct" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f2282e"/><stop offset="1" stopColor="#b3141a"/></linearGradient>
-      <linearGradient id="cs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#6d0a0e"/><stop offset="1" stopColor="#9d1218"/></linearGradient>
-      <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffd000" stopOpacity=".75"/><stop offset="1" stopColor="#ffd000" stopOpacity="0"/></radialGradient>
+      <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffd000" stopOpacity=".8"/><stop offset="1" stopColor="#ffd000" stopOpacity="0"/></radialGradient>
+      <clipPath id="bk"><path d="M52 100H268L238 268Q160 286 82 268Z"/></clipPath>
+      <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stopColor="#000" stopOpacity=".35"/><stop offset=".3" stopColor="#000" stopOpacity="0"/><stop offset=".7" stopColor="#fff" stopOpacity=".0"/><stop offset="1" stopColor="#000" stopOpacity=".4"/></linearGradient>
     </defs>
-    <ellipse cx="160" cy="268" rx="120" ry="16" fill="#000" opacity=".45"/>
-    <circle cx="160" cy="130" r="150" fill="url(#cg)" opacity=".55"/>
-    <path d="M52 112 160 66 268 112 160 160Z" fill="url(#ct)" stroke="#140a0a" strokeWidth="5" strokeLinejoin="round"/>
-    <path d="M52 112 160 160V262L52 214Z" fill="url(#cs)" stroke="#140a0a" strokeWidth="5" strokeLinejoin="round"/>
-    <path d="M268 112 160 160V262L268 214Z" fill="url(#cf)" stroke="#140a0a" strokeWidth="5" strokeLinejoin="round"/>
-    <path d="M160 66 160 160" stroke="#140a0a" strokeWidth="5"/>
-    <path d="M110 89 218 135" stroke="#f7f1e3" strokeWidth="14" strokeLinecap="round" opacity=".92"/>
-    <path d="M52 112 160 160" stroke="#140a0a" strokeWidth="5"/>
-    <path d="M268 112 160 160" stroke="#140a0a" strokeWidth="5"/>
-    <path d="M214 178 214 228" stroke="#f7f1e3" strokeWidth="0"/>
-    <g transform="translate(214 196) skewY(-22)">
-      <path d="M0-26 8-8 28-6 13 8 17 28 0 18-17 28-13 8-28-6-8-8Z" fill="#ffd000" stroke="#140a0a" strokeWidth="4" strokeLinejoin="round"/>
+    <ellipse cx="160" cy="282" rx="116" ry="12" fill="#000" opacity=".5"/>
+    <circle cx="160" cy="140" r="150" fill="url(#cg)" opacity=".6"/>
+    {piece(112,62,34,-18)}
+    {piece(210,58,36,16)}
+    {piece(160,40,34,2)}
+    <g clipPath="url(#bk)">{stripes}<rect x="40" y="90" width="240" height="190" fill="url(#sh)"/></g>
+    <path d="M52 100H268L238 268Q160 286 82 268Z" fill="none" stroke="#140a0a" strokeWidth="6" strokeLinejoin="round"/>
+    <ellipse cx="160" cy="100" rx="110" ry="19" fill="#fbf3df" stroke="#140a0a" strokeWidth="6"/>
+    <ellipse cx="160" cy="100" rx="96" ry="12" fill="#7a3f1d" stroke="#140a0a" strokeWidth="3"/>
+    <path d="M70 232Q160 252 250 232" fill="none" stroke="#140a0a" strokeWidth="5" opacity=".35"/>
+    <g transform="translate(160 182)">
+      <ellipse cx="0" cy="0" rx="52" ry="46" fill="#140a0a"/>
+      <ellipse cx="0" cy="0" rx="46" ry="40" fill="#ffd000"/>
+      <ellipse cx="0" cy="0" rx="46" ry="40" fill="none" stroke="#d81e24" strokeWidth="4" strokeDasharray="2 7" strokeLinecap="round"/>
+      <text x="0" y="14" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="44" letterSpacing="1" fill="#d81e24" stroke="#140a0a" strokeWidth="2.5" paintOrder="stroke">KFC</text>
+      <path d="M-24-26 -20-34M0-34V-44M24-26 20-34" stroke="#140a0a" strokeWidth="4" strokeLinecap="round"/>
     </g>
-    <path d="M72 168 128 192" stroke="#ffd000" strokeWidth="6" strokeLinecap="round" opacity=".9"/>
-    <path d="M72 186 112 204" stroke="#ffd000" strokeWidth="6" strokeLinecap="round" opacity=".5"/>
   </svg>)
 }
 export function Star({size=18}){return <svg width={size} height={size} viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-26 8-8 28-6 13 8 17 28 0 18-17 28-13 8-28-6-8-8Z" fill="currentColor"/></svg>}
