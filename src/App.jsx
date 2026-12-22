@@ -84,6 +84,8 @@ export default function App(){
     return()=>{alive=false}
   },[tok])
   useEffect(()=>{setMuted(mute)},[mute])
+  const [stale,setStale]=useState(false)
+  useEffect(()=>{fetch(import.meta.env.BASE_URL+'version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==__V__)setStale(true)}).catch(()=>{})},[])
 
   const start=()=>{ unlock(); setOpen(true) }
   const onSeen=useCallback(()=>{ setSeen(true); store.set('seen:'+tok,'1') },[tok])
@@ -106,7 +108,8 @@ export default function App(){
         <p className="lead">Sin cuentas ni claves, causa. {status==='ready'?'Cuando estés solo y nadie te mire el celular, dale al botón.':'Abre tu link personal y dale al botón cuando estés solo.'}</p>
 
         {status==='loading'&&<div className="skel" role="status" aria-label="Buscando tu sobre"><i/><i/></div>}
-        {status==='ready'&&<div className="cta-row">
+        {stale&&<div className="msg err" role="alert"><p><b>Estás viendo una versión vieja de la página.</b> Recárgala con Ctrl+Shift+R (en el cel, cierra y vuelve a abrir el link) antes de abrir tu caja.</p></div>}
+        {status==='ready'&&!stale&&<div className="cta-row">
           <button className="btn primary big" onClick={start}>{seen?'Abrir otra vez':`Abrir caja, ${myName}`}</button>
         </div>}
         {status==='nolink'&&<div className="msg"><p><b>Este link no trae tu código.</b> Pídele a Juan tu link personal.</p></div>}
@@ -146,7 +149,7 @@ export default function App(){
     </section>
     </main>
 
-    <footer className="foot"><p>Hecho con amor por el único: Juancito tu terror, para el mejor grupito del William Prescott.</p></footer>
+    <footer className="foot"><p>Hecho con amor por el único: Juancito tu terror, para el mejor grupito del William Prescott.</p><p className="ver">edición {__V__}</p></footer>
 
     <AnimatePresence>{open&&me&&<Opener key="op" giver={me.giver} target={me.target} reduce={reduce} onClose={close} onSeen={onSeen}/>}</AnimatePresence>
     <AnimatePresence>{modal&&<Modal key="md" f={modal} onClose={()=>setModal(null)}/>}</AnimatePresence>
